@@ -10,6 +10,7 @@
 #set par(justify: false)
 #set smartquote(enabled: false)
 #show raw: set text(font: "Liberation Mono", size: 1.1em)
+#show raw.where(block: true): set text(size: 14pt)
 #show link: set text(fill: azul)
 
 #let titulo(corpo) = {
@@ -84,13 +85,42 @@
 ]
 
 #slide[Laboratorio 01 - Exercicio 01][
-  #print("lab01-ex01-2.png", legenda: [Execucao manual concluida com sucesso (Run workflow)])
+  #print("lab01-ex01-2.png", legenda: [Workflow em execucao: job first-job na fila (Queued)])
 ]
 
 #slide[Laboratorio 01 - Exercicio 01][
-  #print("lab01-ex01-3.png", legenda: [Resumo da execucao: evento workflow_dispatch e job first-job])
+  #print("lab01-ex01-3.png", legenda: [Execucao manual concluida com sucesso (Run workflow)])
 ]
 
 #slide[Laboratorio 01 - Exercicio 01][
-  #print("lab01-ex01-4.png", legenda: [Steps executados pelo job first-job])
+  #print("lab01-ex01-4.png", legenda: [Resumo da execucao: evento workflow_dispatch e job first-job])
+]
+
+#slide[Laboratorio 01 - Exercicio 01][
+  #print("lab01-ex01-5.png", legenda: [Steps executados pelo job first-job])
+]
+
+#slide[Laboratorio 01 - Exercicio 02][
+  - Workflow `helloFlow.yml` com ativacao programada (`on: schedule`)
+  - Executa a cada 5 minutos (cron `*/5 * * * *`)
+  - Branch: #branch("lab01")
+
+  ```yaml
+  name: Hello Flow
+  on:
+    schedule:
+      - cron: '*/5 * * * *'
+  jobs:
+    first-job:
+      runs-on: ubuntu-latest
+      steps:
+        - name: Diga oi
+          run: echo "Hello World!"
+        - name: Diga valeu
+          run: echo "Valeu - bye!"
+  ```
+]
+
+#slide[Laboratorio 01 - Exercicio 02][
+  #print("lab01-ex02-1.png", legenda: [Sem o botao Run workflow: o workflow agora so e ativado pelo agendamento])
 ]
