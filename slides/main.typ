@@ -43,9 +43,9 @@
   )
 })
 
-#let colunas(esquerda, direita, tamanho: 12pt) = {
+#let colunas(esquerda, direita, tamanho: 12pt, proporcao: (1fr, 1.15fr)) = {
   show raw.where(block: true): set text(size: tamanho)
-  grid(columns: (1fr, 1.15fr), gutter: 0.8cm, esquerda, direita)
+  grid(columns: proporcao, gutter: 0.8cm, esquerda, direita)
 }
 
 #let branch(nome) = text(size: 17pt, link(repo + "/tree/" + nome)[#repo/tree/#nome])
@@ -313,4 +313,45 @@
 
 #slide[Laboratorio 02 - Exercicio 02][
   #print("lab02-ex02-4.png", legenda: [Build V2 concluido: jobs lint, test e deploy encadeados com sucesso])
+]
+
+#slide[Laboratorio 03 - Exercicio 01][
+  Branch: #branch("lab03-ex01")
+
+  #colunas(tamanho: 11pt, proporcao: (1fr, 1.5fr))[
+    #set text(size: 18pt)
+    - Projeto TypeScript com testes no Jest (`ts-jest`)
+    - `npm test` executa `jest --coverage` e gera o relatorio de cobertura
+    - Workflow `teste.yml` (Test Pipe) com matriz: Node 16.x e 18.x em paralelo
+  ][
+  ```yaml
+  name: Test Pipe
+  on: push
+  jobs:
+    build:
+      runs-on: ubuntu-latest
+      strategy:
+        matrix:
+          node-version: [16.x, 18.x]
+      steps:
+        - name: Checkout repository
+          uses: actions/checkout@v3
+        - name: Set up Node.js ${{ matrix.node-version }}
+          uses: actions/setup-node@v3
+          with:
+            node-version: ${{ matrix.node-version }}
+        - name: Install dependencies
+          run: npm install
+        - name: Run the tests
+          run: npm test -- --coverage
+  ```
+  ]
+]
+
+#slide[Laboratorio 03 - Exercicio 01][
+  #print("lab03-ex01-1.png", legenda: [Test Pipe em execucao: jobs build (16.x) e build (18.x) da matriz])
+]
+
+#slide[Laboratorio 03 - Exercicio 01][
+  #print("lab03-ex01-2.png", legenda: [Test Pipe concluido: testes aprovados no Node 16.x e 18.x])
 ]
