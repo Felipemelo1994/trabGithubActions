@@ -8,6 +8,7 @@
 #set page(paper: "presentation-16-9", margin: (x: 1.6cm, y: 1.2cm), fill: white)
 #set text(font: "Open Sans", size: 20pt, lang: "pt", fill: black)
 #set par(justify: false)
+#set smartquote(enabled: false)
 #show raw: set text(font: "Liberation Mono", size: 1.1em)
 #show link: set text(fill: azul)
 
@@ -30,10 +31,16 @@
   corpo
 }
 
-#let print(arquivo, legenda: none, altura: 70%) = figure(
-  image("prints/" + arquivo, height: altura),
-  caption: legenda,
-)
+#let print(arquivo, legenda: none, altura: 9.5cm) = layout(area => {
+  let tamanho = measure(image("prints/" + arquivo))
+  let escala = calc.min(area.width / tamanho.width, altura / tamanho.height)
+  figure(
+    box(stroke: 1pt + cinza, image("prints/" + arquivo, width: tamanho.width * escala)),
+    caption: text(size: 14pt, fill: cinza, legenda),
+    numbering: none,
+    supplement: none,
+  )
+})
 
 #let branch(nome) = link(repo + "/tree/" + nome)[#repo/tree/#nome]
 
@@ -54,9 +61,32 @@
 ]
 
 #slide[Laboratorio 01 - Exercicio 01][
-  Workflow de ativacao manual (`workflow_dispatch`)
+  - Workflow `helloFlow.yml` com ativacao manual (`on: workflow_dispatch`)
+  - Job `first-job` com os steps "Diga oi" e "Diga valeu"
+  - Branch: #branch("lab01")
 
-  Branch: #branch("lab01")
+  ```yaml
+  name: Hello Flow
+  on: workflow_dispatch
+  jobs:
+    first-job:
+      runs-on: ubuntu-latest
+      steps:
+        - name: Diga oi
+          run: echo "Hello World!"
+        - name: Diga valeu
+          run: echo "Valeu - bye!"
+  ```
+]
 
-  // #print("lab01-ex01-execucao.png", legenda: [Workflow em execucao])
+#slide[Laboratorio 01 - Exercicio 01][
+  #print("lab01-ex01-1.png", legenda: [Execucao manual concluida com sucesso (Run workflow)])
+]
+
+#slide[Laboratorio 01 - Exercicio 01][
+  #print("lab01-ex01-2.png", legenda: [Resumo da execucao: evento workflow_dispatch e job first-job])
+]
+
+#slide[Laboratorio 01 - Exercicio 01][
+  #print("lab01-ex01-3.png", legenda: [Steps executados pelo job first-job])
 ]
