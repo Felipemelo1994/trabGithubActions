@@ -80,13 +80,17 @@
 ]
 
 #slide[Laboratorio 01 - Exercicio 01][
-  #print("lab01-ex01-1.png", legenda: [Execucao manual concluida com sucesso (Run workflow)])
+  #print("lab01-ex01-1.png", legenda: [Opcao de execucao manual: Run workflow na branch lab01])
 ]
 
 #slide[Laboratorio 01 - Exercicio 01][
-  #print("lab01-ex01-2.png", legenda: [Resumo da execucao: evento workflow_dispatch e job first-job])
+  #print("lab01-ex01-2.png", legenda: [Execucao manual concluida com sucesso (Run workflow)])
 ]
 
 #slide[Laboratorio 01 - Exercicio 01][
-  #print("lab01-ex01-3.png", legenda: [Steps executados pelo job first-job])
+  #print("lab01-ex01-3.png", legenda: [Resumo da execucao: evento workflow_dispatch e job first-job])
+]
+
+#slide[Laboratorio 01 - Exercicio 01][
+  #print("lab01-ex01-4.png", legenda: [Steps executados pelo job first-job])
 ]
