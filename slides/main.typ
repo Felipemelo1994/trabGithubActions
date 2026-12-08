@@ -124,3 +124,39 @@
 #slide[Laboratorio 01 - Exercicio 02][
   #print("lab01-ex02-1.png", legenda: [Sem o botao Run workflow: o workflow agora so e ativado pelo agendamento])
 ]
+
+#slide[Laboratorio 01 - Exercicio 03][
+  - Workflow `helloFlow.yml` com ativacao por evento (`on: push`)
+  - Qualquer push no repositorio ativa o workflow, inclusive a edicao do proprio `.yml`
+  - Branch: #branch("lab01")
+
+  ```yaml
+  name: Hello Flow
+  on:
+    push
+  jobs:
+    first-job:
+      runs-on: ubuntu-latest
+      steps:
+        - name: Diga oi
+          run: echo "Hello World!"
+        - name: Diga valeu
+          run: echo "Valeu - bye!"
+  ```
+]
+
+#slide[Laboratorio 01 - Exercicio 03][
+  #print("lab01-ex03-1.png", legenda: [Workflow em execucao (In progress), ativado pelo evento push])
+]
+
+#slide[Laboratorio 01 - Exercicio 03][
+  #print("lab01-ex03-2.png", legenda: [O push do commit 27d9233 ativou o workflow automaticamente])
+]
+
+#slide[Laboratorio 01 - Exercicio 03][
+  #print("lab01-ex03-3.png", legenda: [Arquivo do workflow usado na execucao: on: push])
+]
+
+#slide[Laboratorio 01 - Exercicio 03][
+  #print("lab01-ex03-4.png", legenda: [Steps executados pelo job first-job])
+]
