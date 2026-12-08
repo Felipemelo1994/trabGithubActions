@@ -189,3 +189,28 @@
 #slide[Laboratorio 02 - Exercicio 01][
   #print("lab02-ex01-3.png", legenda: [Step Diga oi executado: saida Hello World!])
 ]
+
+#slide[Laboratorio 02 - Exercicio 01][
+  - Segunda versao do `build.yml`: checkout do codigo e execucao do `app.js`
+  - Job `build-node` executado dentro do container `node:18`
+
+  ```yaml
+  name: Simple Local
+  on: push
+  jobs:
+    build-node:
+      runs-on: ubuntu-latest
+      container: node:18
+      steps:
+        - run: node --version
+        - run: npm --version
+        - uses: actions/checkout@v3
+        - run: npm install
+        - run: npm install --save moment
+        - run: node app.js
+  ```
+]
+
+#slide[Laboratorio 02 - Exercicio 01][
+  #print("lab02-ex01-4.png", legenda: [Job build-node em execucao (In progress) no container node:18])
+]
