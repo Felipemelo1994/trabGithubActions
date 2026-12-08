@@ -43,7 +43,7 @@
   )
 })
 
-#let branch(nome) = link(repo + "/tree/" + nome)[#repo/tree/#nome]
+#let branch(nome) = text(size: 17pt, link(repo + "/tree/" + nome)[#repo/tree/#nome])
 
 // ---------------------------------------------------------------------------
 
@@ -159,4 +159,33 @@
 
 #slide[Laboratorio 01 - Exercicio 03][
   #print("lab01-ex03-4.png", legenda: [Steps executados pelo job first-job])
+]
+
+#slide[Laboratorio 02 - Exercicio 01][
+  - Projeto local (`package.json`, `app.js`, `.gitignore`) associado ao repositorio
+  - Primeira versao do `build.yml`: workflow Simple Local com um step de echo
+  - Branch: #branch("lab02-ex01")
+
+  ```yaml
+  name: Simple Local
+  on: push
+  jobs:
+    first-job:
+      runs-on: ubuntu-latest
+      steps:
+        - name: Diga oi
+          run: echo "Hello World!"
+  ```
+]
+
+#slide[Laboratorio 02 - Exercicio 01][
+  #print("lab02-ex01-1.png", legenda: [Workflow Simple Local em execucao, ativado pelo push])
+]
+
+#slide[Laboratorio 02 - Exercicio 01][
+  #print("lab02-ex01-2.png", legenda: [Execucao concluida com sucesso apos o push do projeto])
+]
+
+#slide[Laboratorio 02 - Exercicio 01][
+  #print("lab02-ex01-3.png", legenda: [Step Diga oi executado: saida Hello World!])
 ]
