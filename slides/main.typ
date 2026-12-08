@@ -43,15 +43,10 @@
   )
 })
 
-#let colunas(esquerda, direita, tamanho: 12pt) = grid(
-  columns: (1fr, 1.15fr),
-  gutter: 0.8cm,
-  esquerda,
-  {
-    show raw.where(block: true): set text(size: tamanho)
-    direita
-  },
-)
+#let colunas(esquerda, direita, tamanho: 12pt) = {
+  show raw.where(block: true): set text(size: tamanho)
+  grid(columns: (1fr, 1.15fr), gutter: 0.8cm, esquerda, direita)
+}
 
 #let branch(nome) = text(size: 17pt, link(repo + "/tree/" + nome)[#repo/tree/#nome])
 
@@ -261,4 +256,61 @@
 
 #slide[Laboratorio 02 - Exercicio 02][
   #print("lab02-ex02-2.png", legenda: [Build V1 concluido: lint, testes, build e deploy com sucesso])
+]
+
+#slide[Laboratorio 02 - Exercicio 02][
+  #colunas(tamanho: 11pt)[
+    ```yaml
+    name: Build V2
+    on: push
+    jobs:
+      lint:
+        runs-on: ubuntu-latest
+        steps:
+          - name: Get code
+            uses: actions/checkout@v3
+          - name: Install dependencies
+            run: npm ci
+          - name: Lint
+            run: npm run lint
+      test:
+        needs: lint
+        runs-on: ubuntu-latest
+        steps:
+          - name: Get code
+            uses: actions/checkout@v3
+          - name: Install dependencies
+            run: npm ci
+          - name: Test code
+            run: npm run test
+    ```
+  ][
+    #set text(size: 18pt)
+    - Workflow `build02.yml` (Build V2): passos divididos em 3 jobs
+    - Jobs encadeados com `needs`: `lint`, depois `test`, depois `deploy`
+    - Build V1 e Build V2 sao ativados pelo mesmo push
+
+    ```yaml
+      deploy:
+        needs: test
+        runs-on: ubuntu-latest
+        steps:
+          - name: Get code
+            uses: actions/checkout@v3
+          - name: Install dependencies
+            run: npm ci
+          - name: Build code
+            run: npm run build
+          - name: Deploy code
+            run: echo "Deploying..."
+    ```
+  ]
+]
+
+#slide[Laboratorio 02 - Exercicio 02][
+  #print("lab02-ex02-3.png", legenda: [Build V2 em execucao: job lint rodando, test e deploy aguardando])
+]
+
+#slide[Laboratorio 02 - Exercicio 02][
+  #print("lab02-ex02-4.png", legenda: [Build V2 concluido: jobs lint, test e deploy encadeados com sucesso])
 ]
