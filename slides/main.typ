@@ -43,6 +43,16 @@
   )
 })
 
+#let colunas(esquerda, direita, tamanho: 12pt) = grid(
+  columns: (1fr, 1.15fr),
+  gutter: 0.8cm,
+  esquerda,
+  {
+    show raw.where(block: true): set text(size: tamanho)
+    direita
+  },
+)
+
 #let branch(nome) = text(size: 17pt, link(repo + "/tree/" + nome)[#repo/tree/#nome])
 
 // ---------------------------------------------------------------------------
@@ -213,4 +223,42 @@
 
 #slide[Laboratorio 02 - Exercicio 01][
   #print("lab02-ex01-4.png", legenda: [Job build-node em execucao (In progress) no container node:18])
+]
+
+#slide[Laboratorio 02 - Exercicio 02][
+  Branch: #branch("lab02-ex02")
+
+  #colunas[
+    - Projeto React pronto (`class02_02`) com lint, testes e build
+    - Workflow `build01.yml` (Build V1): todos os passos em um unico job `deploy`
+  ][
+  ```yaml
+  name: Build V1
+  on: push
+  jobs:
+    deploy:
+      runs-on: ubuntu-latest
+      steps:
+        - name: Get code
+          uses: actions/checkout@v3
+        - name: Install dependencies
+          run: npm ci
+        - name: Lint
+          run: npm run lint
+        - name: Test code
+          run: npm run test
+        - name: Build code
+          run: npm run build
+        - name: Deploy code
+          run: echo "Deploying..."
+  ```
+  ]
+]
+
+#slide[Laboratorio 02 - Exercicio 02][
+  #print("lab02-ex02-1.png", legenda: [Build V1 em execucao (In progress): job unico deploy])
+]
+
+#slide[Laboratorio 02 - Exercicio 02][
+  #print("lab02-ex02-2.png", legenda: [Build V1 concluido: lint, testes, build e deploy com sucesso])
 ]
